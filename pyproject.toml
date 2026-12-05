@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "european-option-pricing"
+version = "1.0.0"
+description = "A reproducible comparison of Black–Scholes and Monte Carlo for European options"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.1,<3",
+    "scipy>=1.14,<2",
+    "matplotlib>=3.9,<4",
+]
+
+[project.optional-dependencies]
+research = [
+    "pytest>=8,<10",
+    "jupyter>=1.1,<2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
